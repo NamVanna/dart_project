@@ -1,0 +1,39 @@
+import 'model/student.dart';
+import 'dart:io';
+
+void main() {
+  // Initialize student object
+  Student student = Student();
+
+  // Input ID
+  stdout.write("Input student's id: ");
+  String? idInput = stdin.readLineSync();
+  if (idInput != null) {
+    student.setId(int.parse(idInput));
+  }
+
+  // Input First Name
+  stdout.write("Input student's first name: ");
+  student.setFirstName(stdin.readLineSync() ?? "");
+
+  // Input Last Name
+  stdout.write("Input student's last name: ");
+  student.setLastName(stdin.readLineSync() ?? "");
+
+  // Input Gender
+  stdout.write("Input student's gender: ");
+  student.gender = stdin.readLineSync();
+
+  // Input Phone Number
+  stdout.write("Input student's phone: ");
+  student.phoneNumber = stdin.readLineSync();
+
+  // Input Address
+  stdout.write("Input student's address: ");
+  student.address = stdin.readLineSync();
+
+  print("\n--- Student Information Saved ---");
+  print("ID: ${student.getId()}");
+  print("Name: ${student.getFirstName()} ${student.getLastName()}");
+  print("Phone: ${student.phoneNumber}");
+}
